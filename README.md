@@ -2,7 +2,7 @@
   <img src="assets/hero.gif" width="100%" alt="KINDERFLIP in pixel letters that flip over one by one, next to a kitten watching code scroll on a monitor at night.">
 </p>
 
-<p align="center">
+<p align="center" dir="ltr">
   <b>أهلًا, I'm Kinder.</b><br>
   I build games, apps and small tools I actually use, and I like my pixels chunky.
 </p>
