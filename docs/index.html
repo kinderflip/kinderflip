@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kinderflip</title>
+<meta name="description" content="Games, apps, a homelab and pixels. Point at things.">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #0f1014; --fg: #f2f3f5; --muted: #8b8f9e; --line: #2c2e38; --accent: #ff8a45; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+  main { max-width: 872px; margin: 0 auto; padding: 24px 16px 48px; }
+  canvas { display: block; width: 100%; image-rendering: pixelated; touch-action: pan-y; }
+  canvas:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  p { margin: 0; text-align: center; }
+  a { color: var(--accent); }
+  .intro { margin: 18px 0; }
+  .hint { color: var(--muted); font-size: 13px; margin: 8px 0 22px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .cards canvas { cursor: pointer; transition: transform .14s ease, filter .14s ease; filter: saturate(.75) brightness(.85); }
+  .cards canvas:hover, .cards canvas:focus-visible { transform: translateY(-4px); filter: none; }
+  #head-tools { margin-top: 6px; }
+  .gap { margin-top: 12px; }
+  [data-scene="hero"], [data-scene="footer"] { cursor: crosshair; }
+  [data-scene="toolbox"] { cursor: pointer; }
+  #trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  footer { margin-top: 18px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <canvas data-scene="hero" tabindex="0" aria-label="KINDERFLIP in pixel letters beside a kitten watching code on a monitor. Point at things and click."></canvas>
+  <p class="hint">Point at the letters, pet the cat, click the sky, or just start typing.</p>
+
+  <p class="intro"><b><bdi>أهلًا</bdi>, I'm Kinder.</b><br>I build games, apps and small tools I actually use, and I like my pixels chunky.</p>
+
+  <canvas data-scene="head-make" role="img" aria-label="01: What I make"></canvas>
+  <div class="cards">
+    <canvas data-scene="card-games" tabindex="0" role="button" aria-label="Games: Unity, C#, multiplayer. Click to change weapon."></canvas>
+    <canvas data-scene="card-apps" tabindex="0" role="button" aria-label="Apps: web, mobile, desktop. Click a to-do to tick it."></canvas>
+    <canvas data-scene="card-homelab" tabindex="0" role="button" aria-label="Homelab: NAS, Docker, self hosted. Click to pulse the core."></canvas>
+    <canvas data-scene="card-pixels" tabindex="0" role="button" aria-label="Pixels and 3D: Blender and code-drawn art. Drag the cube, click to change the portal."></canvas>
+  </div>
+  <p class="hint">Hover to wake a card, click to keep it: change weapon, tick a to-do, pulse the core, drag the cube.</p>
+
+  <canvas id="head-tools" data-scene="head-tools" role="img" aria-label="02: Toolbox"></canvas>
+  <canvas class="gap" data-scene="toolbox" tabindex="0" aria-label="C#, Rust, Python, Swift, JavaScript, Unity, Blender and Docker."></canvas>
+  <p class="hint">Hover a slot to select it, click to keep it.</p>
+
+  <canvas class="gap" data-scene="footer" tabindex="0" aria-label="Thanks for stopping by. A kitten sleeps beside a campfire."></canvas>
+  <footer>
+    Every animation here is drawn by code. Effects from <a href="https://github.com/patch-gg/pixelfx">pixelfx</a> (MIT).<br>
+    <a href="https://github.com/kinderflip">github.com/kinderflip</a>
+  </footer>
+</main>
+<canvas id="trail" aria-hidden="true"></canvas>
+<script type="module" src="main.js"></script>
+</body>
+</html>
